@@ -83,7 +83,7 @@ export function WorldMap() {
         }}/>
       </div>
 
-      <div style={{ position: 'absolute', bottom: 50, left: 20, right: 20 }}>
+      <div style={{ position: 'absolute', bottom: 90, left: 20, right: 20 }}>
         {!allDone ? (
           <div style={{
             background: 'rgba(255,255,255,0.95)', border: `2px solid ${T.ink}`,

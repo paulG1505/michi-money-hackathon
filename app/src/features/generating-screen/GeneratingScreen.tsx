@@ -60,7 +60,7 @@ export function GeneratingScreen() {
           filter: 'drop-shadow(0 16px 24px rgba(43,34,48,0.25))' }} />
       </div>
 
-      <div style={{ position: 'absolute', bottom: 130, left: 28, right: 28, textAlign: 'center', minHeight: 80 }}>
+      <div style={{ position: 'absolute', bottom: 160, left: 28, right: 28, textAlign: 'center', minHeight: 80 }}>
         <div key={idx} style={{
           fontFamily: FONT, fontWeight: 800, fontSize: 17, color: T.white,
           textShadow: '0 2px 0 rgba(43,34,48,0.3)',

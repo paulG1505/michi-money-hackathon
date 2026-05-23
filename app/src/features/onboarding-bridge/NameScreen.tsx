@@ -196,7 +196,7 @@ export function NameScreen() {
       <div
         style={{
           position: 'absolute',
-          bottom: 60,
+          bottom: 90,
           left: 28,
           right: 28,
         }}

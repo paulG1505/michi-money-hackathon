@@ -135,7 +135,7 @@ export function CasaStation() {
           fontFamily: FONT, fontWeight: 900, fontSize: 26, letterSpacing: 2 }}>SÍ</div>
       </div>
 
-      <div style={{ position: 'absolute', bottom: 160, left: 28, right: 28, textAlign: 'center' }}>
+      <div style={{ position: 'absolute', bottom: 190, left: 28, right: 28, textAlign: 'center' }}>
         {reaction ? (
           <div key={reaction.text} style={{
             fontFamily: FONT, fontWeight: 800, fontSize: 15, color: T.ink, lineHeight: 1.3,
@@ -152,7 +152,7 @@ export function CasaStation() {
         )}
       </div>
 
-      <div style={{ position: 'absolute', bottom: 60, left: 28, right: 28, display: 'flex', gap: 12 }}>
+      <div style={{ position: 'absolute', bottom: 90, left: 28, right: 28, display: 'flex', gap: 12 }}>
         <button
           onClick={() => !reaction && commit('no')}
           disabled={!!reaction}

@@ -176,7 +176,7 @@ export function Cierre() {
             </div>
           </div>
 
-          <div style={{ position: 'absolute', bottom: 55, left: 16, right: 16, display: 'flex', gap: 8 }}>
+          <div style={{ position: 'absolute', bottom: 90, left: 16, right: 16, display: 'flex', gap: 8 }}>
             <ChunkyButton color={T.blue} dark={T.blueD} onClick={() => void compartir()}
               style={{ flex: 1, padding: '14px 4px', fontSize: 16 }}>
               💾 Descargar

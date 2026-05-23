@@ -170,7 +170,7 @@ export function BancoStation() {
         )}
         {floaters.map((f) => (
           <div key={f.id} style={{
-            position: 'absolute', left: `${f.left}%`, bottom: 60,
+            position: 'absolute', left: `${f.left}%`, bottom: 90,
             color: f.color, fontFamily: FONT, fontWeight: 900, fontSize: 24,
             animation: 'floatUp 0.9s ease-out forwards',
             textShadow: '0 2px 0 rgba(255,255,255,0.8)', pointerEvents: 'none',
@@ -179,7 +179,7 @@ export function BancoStation() {
       </div>
 
       <div style={{
-        position: 'absolute', bottom: 70, left: '50%', transform: 'translateX(-50%)',
+        position: 'absolute', bottom: 100, left: '50%', transform: 'translateX(-50%)',
         fontSize: 72, filter: 'drop-shadow(0 8px 12px rgba(0,0,0,0.3))',
       }}>🐷</div>
 

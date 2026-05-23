@@ -16,9 +16,8 @@ interface GeneroOption {
 }
 
 const GENEROS: readonly GeneroOption[] = [
-  { value: 'M', emoji: '👦', label: 'Niño',  color: T.sky2,  dark: T.blueD },
-  { value: 'F', emoji: '👧', label: 'Niña',  color: T.red,   dark: T.redD },
-  { value: 'O', emoji: '🤔', label: 'Otre',  color: T.purple, dark: '#6F5BBE' },
+  { value: 'M', emoji: '👦', label: 'Niño', color: T.sky2, dark: T.blueD },
+  { value: 'F', emoji: '👧', label: 'Niña', color: T.red,  dark: T.redD },
 ];
 
 export function MetaScreen() {
@@ -297,7 +296,7 @@ export function MetaScreen() {
       <div
         style={{
           position: 'absolute',
-          bottom: 60,
+          bottom: 90,
           left: 28,
           right: 28,
         }}

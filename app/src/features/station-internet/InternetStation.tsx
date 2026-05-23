@@ -384,7 +384,7 @@ export function InternetStation() {
           position: 'absolute',
           left: 14,
           right: 14,
-          bottom: 138,
+          bottom: 168,
           minHeight: 48,
           display: 'flex',
           alignItems: 'center',
@@ -422,7 +422,7 @@ export function InternetStation() {
       </div>
 
       {/* Continue button */}
-      <div style={{ position: 'absolute', bottom: 60, left: 28, right: 28 }}>
+      <div style={{ position: 'absolute', bottom: 90, left: 28, right: 28 }}>
         <ChunkyButton
           full
           onClick={next}

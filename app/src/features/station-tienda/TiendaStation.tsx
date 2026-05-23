@@ -88,7 +88,7 @@ export function TiendaStation() {
         })}
       </div>
 
-      <div style={{ position: 'absolute', bottom: 130, left: 14, right: 14,
+      <div style={{ position: 'absolute', bottom: 160, left: 14, right: 14,
         background: T.white, border: `3px solid ${T.ink}`, borderRadius: 16, padding: '10px 14px',
         boxShadow: '0 4px 0 rgba(43,34,48,0.15)', minHeight: 60,
       }}>
@@ -118,7 +118,7 @@ export function TiendaStation() {
         }}>{feedback}</div>
       )}
 
-      <div style={{ position: 'absolute', bottom: 60, left: 28, right: 28 }}>
+      <div style={{ position: 'absolute', bottom: 90, left: 28, right: 28 }}>
         <ChunkyButton full onClick={comprar} disabled={carrito.length === 0}>
           Comprar y salir ({carrito.length} cosa{carrito.length === 1 ? '' : 's'})
         </ChunkyButton>
