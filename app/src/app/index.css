@@ -1,0 +1,37 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+    margin: 0;
+    font-family: 'Nunito', system-ui, sans-serif;
+    background: #FBE9D7;
+    color: #2E2A2A;
+    overscroll-behavior: none;
+  }
+  /* Mobile-first: el juego se ve como app vertical centrada en desktop */
+  #root {
+    max-width: 430px;
+    margin: 0 auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: #FBE9D7;
+    box-shadow: 0 0 40px rgba(0,0,0,0.08);
+    overflow: hidden;
+    position: relative;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-6 py-3 rounded-2xl bg-michi-orange text-white font-bold shadow-md
+           active:scale-95 transition-transform;
+  }
+  .panel {
+    @apply rounded-3xl bg-white/80 backdrop-blur p-5 shadow-md;
+  }
+}
