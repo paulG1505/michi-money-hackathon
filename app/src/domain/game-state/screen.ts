@@ -5,8 +5,7 @@ export type ScreenName =
   | 'station-tienda'
   | 'station-banco'
   | 'station-internet'
-  | 'envelope-reveal'
-  | 'cromo-card';
+  | 'cierre';
 
 export type StationName = Extract<ScreenName, `station-${string}`>;
 

@@ -7,8 +7,15 @@ export interface Score {
 
 export type ScoreDelta = Partial<Score>;
 
+export const SCORE_RANGES = {
+  ahorro: { min: 0, max: 200 },
+  bienestar: { min: 0, max: 100 },
+  reputacion: { min: 0, max: 100 },
+  defensa: { min: 0, max: 100 },
+} as const;
+
 export function createInitialScore(): Score {
-  return { ahorro: 0, bienestar: 0, reputacion: 0, defensa: 0 };
+  return { ahorro: 80, bienestar: 60, reputacion: 60, defensa: 0 };
 }
 
 export function applyDelta(score: Score, delta: ScoreDelta): Score {
@@ -20,12 +27,15 @@ export function applyDelta(score: Score, delta: ScoreDelta): Score {
   };
 }
 
+function clamp(v: number, min: number, max: number): number {
+  return Math.max(min, Math.min(max, v));
+}
+
 export function clampScore(score: Score): Score {
-  const c = (v: number): number => Math.max(-100, Math.min(100, v));
   return {
-    ahorro: c(score.ahorro),
-    bienestar: c(score.bienestar),
-    reputacion: c(score.reputacion),
-    defensa: c(score.defensa),
+    ahorro: clamp(score.ahorro, SCORE_RANGES.ahorro.min, SCORE_RANGES.ahorro.max),
+    bienestar: clamp(score.bienestar, SCORE_RANGES.bienestar.min, SCORE_RANGES.bienestar.max),
+    reputacion: clamp(score.reputacion, SCORE_RANGES.reputacion.min, SCORE_RANGES.reputacion.max),
+    defensa: clamp(score.defensa, SCORE_RANGES.defensa.min, SCORE_RANGES.defensa.max),
   };
 }

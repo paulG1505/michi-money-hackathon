@@ -3,8 +3,8 @@ import { applyDecision } from './decision';
 import { createInitialScore } from './score';
 
 describe('applyDecision', () => {
-  it('suma el delta de la opción elegida al score', () => {
-    const score = createInitialScore();
+  it('suma el delta de la opción elegida al score (clampeado al rango)', () => {
+    const score = createInitialScore(); // {ahorro:80, bienestar:60, reputacion:60, defensa:0}
     const decision = {
       cartaId: 'casa-1',
       opcionElegida: 'si',
@@ -12,8 +12,8 @@ describe('applyDecision', () => {
       cromoAffinity: { 'gato-skater': 2 },
     } as const;
     const next = applyDecision(score, decision);
-    expect(next.score.ahorro).toBe(-50);
-    expect(next.score.reputacion).toBe(10);
+    expect(next.score.ahorro).toBe(30);
+    expect(next.score.reputacion).toBe(70);
     expect(next.decisions).toHaveLength(1);
   });
 });
