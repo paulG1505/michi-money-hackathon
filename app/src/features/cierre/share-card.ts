@@ -1,11 +1,27 @@
 import html2canvas from 'html2canvas';
 
-async function snapshot(el: HTMLElement): Promise<HTMLCanvasElement> {
-  return html2canvas(el, { backgroundColor: null, scale: 2, useCORS: true });
+async function waitForImages(root: HTMLElement): Promise<void> {
+  const imgs = Array.from(root.querySelectorAll('img'));
+  await Promise.all(
+    imgs.map((img) => {
+      if (img.complete && img.naturalHeight > 0) return Promise.resolve();
+      return new Promise<void>((resolve) => {
+        img.addEventListener('load', () => resolve(), { once: true });
+        img.addEventListener('error', () => resolve(), { once: true });
+      });
+    }),
+  );
 }
 
 export async function downloadCardAsPng(el: HTMLElement, filename: string): Promise<void> {
-  const canvas = await snapshot(el);
+  await waitForImages(el);
+  const canvas = await html2canvas(el, {
+    backgroundColor: null,
+    scale: 2,
+    useCORS: true,
+    allowTaint: false,
+    logging: false,
+  });
   const url = canvas.toDataURL('image/png');
   const a = document.createElement('a');
   a.href = url;
@@ -13,17 +29,4 @@ export async function downloadCardAsPng(el: HTMLElement, filename: string): Prom
   document.body.appendChild(a);
   a.click();
   a.remove();
-}
-
-export async function shareCardNative(el: HTMLElement, filename: string, text: string): Promise<boolean> {
-  if (!('share' in navigator)) return false;
-  const canvas = await snapshot(el);
-  const blob: Blob | null = await new Promise((res) => canvas.toBlob(res, 'image/png'));
-  if (!blob) return false;
-  const file = new File([blob], filename, { type: 'image/png' });
-  if (navigator.canShare?.({ files: [file] })) {
-    await navigator.share({ files: [file], text, title: 'Mi cromo Michi Money' });
-    return true;
-  }
-  return false;
 }

@@ -2,6 +2,8 @@ import type { ComponentType } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { GameProvider } from './GameProvider';
 import { useGameContext } from '@shared/hooks/use-game-context';
+import { NameScreen } from '@features/onboarding-bridge/NameScreen';
+import { MetaScreen } from '@features/onboarding-bridge/MetaScreen';
 import { GeneratingScreen } from '@features/generating-screen/GeneratingScreen';
 import { WorldMap } from '@features/world-map/WorldMap';
 import { CasaStation } from '@features/station-casa/CasaStation';
@@ -12,6 +14,8 @@ import { Cierre } from '@features/cierre/Cierre';
 import type { ScreenName } from '@domain/game-state/screen';
 
 const SCREENS: Record<ScreenName, ComponentType> = {
+  'onboarding-name': NameScreen,
+  'onboarding-meta': MetaScreen,
   generating: GeneratingScreen,
   'world-map': WorldMap,
   'station-casa': CasaStation,

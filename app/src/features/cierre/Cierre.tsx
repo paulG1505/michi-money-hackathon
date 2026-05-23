@@ -1,10 +1,12 @@
 import { useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { FONT, T } from '@shared/ui/tokens';
 import { Dots, Sparkles, ChunkyButton } from '@shared/ui/primitives';
 import { useGameContext } from '@shared/hooks/use-game-context';
 import { pickCromo } from '@domain/cromo/pick-cromo';
 import { composeMichiPhrase } from '@domain/cromo/compose-phrase';
-import { downloadCardAsPng, shareCardNative } from './share-card';
+import { downloadCardAsPng } from './share-card';
+import { ShareCard } from './ShareCard';
 
 type Stage = 'sobre' | 'revealing' | 'cromo';
 
@@ -49,8 +51,7 @@ export function Cierre() {
 
   async function compartir() {
     if (!cardRef.current) return;
-    const ok = await shareCardNative(cardRef.current, `michi-${pick.id}.png`, phrase);
-    if (!ok) await downloadCardAsPng(cardRef.current, `michi-${pick.id}.png`);
+    await downloadCardAsPng(cardRef.current, `michi-${pick.id}-${profile.nombre}.png`);
   }
 
   function reiniciar() {
@@ -96,14 +97,22 @@ export function Cierre() {
       )}
 
       {stage !== 'cromo' && (
-        <div onClick={open} style={{
-          position: 'absolute', top: '42%', left: '50%',
-          transform: `translate(-50%, -50%) ${stage === 'revealing' ? 'scale(1.4)' : 'scale(1)'}`,
-          width: 220, height: 220, cursor: stage === 'sobre' ? 'pointer' : 'default',
-          animation: stage === 'sobre' ? 'wobble 2.5s ease-in-out infinite' : 'none',
-          transition: 'transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s',
-          opacity: stage === 'revealing' ? 0 : 1,
-        }}>
+        <button
+          type="button"
+          onClick={open}
+          disabled={stage !== 'sobre'}
+          aria-label="Abrir sobre con tu cromo"
+          style={{
+            position: 'absolute', top: '42%', left: '50%',
+            transform: `translate(-50%, -50%) ${stage === 'revealing' ? 'scale(1.4)' : 'scale(1)'}`,
+            width: 220, height: 220,
+            background: 'transparent', border: 'none', padding: 0,
+            cursor: stage === 'sobre' ? 'pointer' : 'default',
+            animation: stage === 'sobre' ? 'wobble 2.5s ease-in-out infinite' : 'none',
+            transition: 'transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s',
+            opacity: stage === 'revealing' ? 0 : 1,
+          }}
+        >
           <div style={{
             position: 'absolute', inset: -40,
             background: `radial-gradient(circle, ${T.butter}aa 0%, transparent 70%)`,
@@ -114,7 +123,7 @@ export function Cierre() {
             position: 'relative', width: '100%', height: '100%', objectFit: 'contain',
             filter: 'drop-shadow(0 20px 30px rgba(43,34,48,0.3))',
           }}/>
-        </div>
+        </button>
       )}
 
       {stage === 'cromo' && (
@@ -145,7 +154,7 @@ export function Cierre() {
             }}/>
           </div>
 
-          <div ref={cardRef} style={{ position: 'absolute', top: 430, left: 16, right: 16,
+          <div style={{ position: 'absolute', top: 430, left: 16, right: 16,
             animation: 'cardIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both' }}>
             <div style={{
               background: T.white, border: `3px solid ${T.ink}`, borderRadius: 16,
@@ -170,12 +179,35 @@ export function Cierre() {
           <div style={{ position: 'absolute', bottom: 55, left: 16, right: 16, display: 'flex', gap: 8 }}>
             <ChunkyButton color={T.blue} dark={T.blueD} onClick={() => void compartir()}
               style={{ flex: 1, padding: '14px 4px', fontSize: 16 }}>
-              📸 Compartir
+              💾 Descargar
             </ChunkyButton>
             <ChunkyButton onClick={reiniciar} style={{ flex: 1, padding: '14px 4px', fontSize: 16 }}>
               🔄 De nuevo
             </ChunkyButton>
           </div>
+
+          {createPortal(
+            <div
+              style={{
+                position: 'fixed',
+                left: -99999,
+                top: 0,
+                pointerEvents: 'none',
+                zIndex: -1,
+              }}
+              aria-hidden
+            >
+              <ShareCard
+                ref={cardRef}
+                cromo={pick.cromo}
+                phrase={phrase}
+                score={state.score}
+                defensa={defensa}
+                playerName={profile.nombre}
+              />
+            </div>,
+            document.body,
+          )}
         </>
       )}
     </div>

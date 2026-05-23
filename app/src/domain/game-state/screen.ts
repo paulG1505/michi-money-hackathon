@@ -1,4 +1,6 @@
 export type ScreenName =
+  | 'onboarding-name'
+  | 'onboarding-meta'
   | 'generating'
   | 'world-map'
   | 'station-casa'

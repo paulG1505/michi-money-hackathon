@@ -7,19 +7,33 @@ import {
 } from '@domain/game-state/score';
 import type { Decision } from '@domain/game-state/decision';
 import { STATIONS, type ScreenName, type StationName } from '@domain/game-state/screen';
-import { usePlayerProfile } from '@features/onboarding-bridge/use-player-profile';
+import type { PlayerProfile } from '@domain/player-profile/player-profile';
+import { getAgeBucket } from '@domain/player-profile/age-bucket';
 import { GameContext, type GameState } from './game-context';
 
 type GameAction =
   | { type: 'go-to'; screen: ScreenName }
+  | { type: 'set-profile'; profile: PlayerProfile }
   | { type: 'apply-delta'; delta: ScoreDelta }
   | { type: 'record-decision'; decision: Decision }
   | { type: 'complete-station'; station: StationName };
+
+const EMPTY_PROFILE: PlayerProfile = { nombre: '', edad: 12, genero: 'M' };
+
+const INITIAL_STATE: GameState = {
+  screen: 'onboarding-name',
+  profile: EMPTY_PROFILE,
+  score: createInitialScore(),
+  completedStations: new Set<StationName>(),
+  decisions: [],
+};
 
 function reducer(state: GameState, action: GameAction): GameState {
   switch (action.type) {
     case 'go-to':
       return { ...state, screen: action.screen };
+    case 'set-profile':
+      return { ...state, profile: action.profile };
     case 'apply-delta':
       return { ...state, score: clampScore(applyDelta(state.score, action.delta)) };
     case 'record-decision':
@@ -37,15 +51,13 @@ function reducer(state: GameState, action: GameAction): GameState {
 }
 
 export function GameProvider({ children }: { children: ReactNode }) {
-  const profile = usePlayerProfile();
-  const [state, dispatch] = useReducer(reducer, {
-    screen: 'generating',
-    score: createInitialScore(),
-    completedStations: new Set<StationName>(),
-    decisions: [],
-  });
+  const [state, dispatch] = useReducer(reducer, INITIAL_STATE);
 
   const goTo = useCallback((screen: ScreenName) => dispatch({ type: 'go-to', screen }), []);
+  const setProfile = useCallback(
+    (profile: PlayerProfile) => dispatch({ type: 'set-profile', profile }),
+    [],
+  );
   const apply = useCallback(
     (delta: ScoreDelta) => dispatch({ type: 'apply-delta', delta }),
     [],
@@ -62,17 +74,26 @@ export function GameProvider({ children }: { children: ReactNode }) {
     return STATIONS.find((s) => !state.completedStations.has(s)) ?? null;
   }, [state.completedStations]);
 
+  const resolvedProfile = useMemo(
+    () => ({
+      ...state.profile,
+      bucket: getAgeBucket(state.profile.edad),
+    }),
+    [state.profile],
+  );
+
   const value = useMemo(
     () => ({
       state,
-      profile,
+      profile: resolvedProfile,
       goTo,
+      setProfile,
       applyDelta: apply,
       recordDecision: record,
       completeStation: complete,
       nextStation,
     }),
-    [state, profile, goTo, apply, record, complete, nextStation],
+    [state, resolvedProfile, goTo, setProfile, apply, record, complete, nextStation],
   );
 
   return <GameContext.Provider value={value}>{children}</GameContext.Provider>;

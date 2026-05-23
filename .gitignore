@@ -39,3 +39,7 @@ coverage/
 
 # Vercel
 .vercel
+
+# Claude Code (local agent config — not for repo)
+.claude/
+CLAUDE.md
