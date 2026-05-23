@@ -12,6 +12,8 @@
 
 **Prerrequisito:** Plan 1 completado.
 
+**Referencia visual:** `docs/vida-express-standalone.html` (exportado de Claude Design). Abrirlo en navegador antes de cada componente para replicar paleta, espaciados, tipografía y microinteracciones. NO copiar HTML/CSS literal — el standalone usa un bundler propio. Extraer tokens visuales (colores, radius, sombras) y traducirlos a Tailwind utility classes.
+
 ---
 
 ## Task 1: Domain — `PlayerProfile` y `AgeBucket`

@@ -12,6 +12,8 @@
 
 **Prerrequisito:** Plan 2 completado.
 
+**Referencia visual:** `docs/vida-express-standalone.html` muestra cómo Claude Design imaginó cada estación. Abrir en navegador antes de implementar cada una para alinear paleta, microinteracciones y layout. Las 4 estaciones son features autocontenidas e independientes entre sí — se pueden implementar en paralelo si la sesión lo soporta.
+
 ---
 
 ## Task 1: Domain — `Decision` y `applyDecision`
